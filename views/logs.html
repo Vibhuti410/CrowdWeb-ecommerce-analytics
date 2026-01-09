@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Traffic Logs</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2em; }
+    input, button { margin: 0.5em; padding: 0.5em; }
+    pre { background: #f9f9f9; padding: 1em; border: 1px solid #ccc; max-height: 400px; overflow-y: scroll; }
+  </style>
+</head>
+<body>
+  <h1>📊 Traffic Logs</h1>
+
+  <label>Browser:
+    <input type="text" id="browserFilter" placeholder="Chrome, Firefox, etc.">
+  </label>
+  <label>Date:
+    <input type="date" id="dateFilter">
+  </label>
+  <button onclick="filterLogs()">Filter</button>
+  <button onclick="loadLogs()">View All</button>
+  <button onclick="clearLogs()">🧹 Clear Logs</button>
+  <button onclick="generateFake()">🎭 Generate Fake Traffic</button>
+
+  <h3>Logs:</h3>
+  <pre id="logOutput">Loading...</pre>
+
+  <script>
+    function loadLogs() {
+      fetch('/view-traffic')
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById('logOutput').textContent =
+            JSON.stringify(data.logs, null, 2);
+        });
+    }
+
+    function filterLogs() {
+      const browser = document.getElementById('browserFilter').value;
+      const date = document.getElementById('dateFilter').value;
+      const url = new URL(window.location.origin + '/filter-traffic');
+      if (browser) url.searchParams.append('browser', browser);
+      if (date) url.searchParams.append('date', date);
+
+      fetch(url)
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById('logOutput').textContent =
+            JSON.stringify(data.logs, null, 2);
+        });
+    }
+
+    function clearLogs() {
+      fetch('/clear-logs', { method: 'DELETE' })
+        .then(res => res.json())
+        .then(() => {
+          alert('Logs cleared!');
+          loadLogs();
+        });
+    }
+
+    function generateFake() {
+      fetch('/generate-fake-traffic', { method: 'POST' })
+        .then(res => res.json())
+        .then(() => {
+          alert('Fake traffic generated!');
+          loadLogs();
+        });
+    }
+
+    window.onload = loadLogs;
+  </script>
+</body>
+</html>

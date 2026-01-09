@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>📊 Website Analytics</h1>
+
+    <canvas id="ageTimeChart" height="100"></canvas>
+    <canvas id="incomeChart" height="100"></canvas>
+    <canvas id="browserChart" height="100"></canvas>
+
+    <div class="nav">
+        <a href="/">🏠 Back to Home</a>
+    </div>
+
+    <script>
+        fetch('/get-analytics')
+            .then(res => res.json())
+            .then(data => {
+                const ageTimeCtx = document.getElementById('ageTimeChart').getContext('2d');
+                new Chart(ageTimeCtx, {
+                    type: 'line',
+                    data: {
+                        labels: data.ageTimes.labels,
+                        datasets: data.ageTimes.datasets
+                    },
+                    options: {
+                        plugins: { title: { display: true, text: 'Age Group Visits by Hour' } }
+                    }
+                });
+
+                const incomeCtx = document.getElementById('incomeChart').getContext('2d');
+                new Chart(incomeCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: Object.keys(data.incomeDist),
+                        datasets: [{
+                            label: 'Income Distribution',
+                            data: Object.values(data.incomeDist),
+                            backgroundColor: ['#4CAF50', '#FFC107', '#F44336']
+                        }]
+                    },
+                    options: {
+                        plugins: { title: { display: true, text: 'Visitor Income Distribution' } }
+                    }
+                });
+
+                const browserCtx = document.getElementById('browserChart').getContext('2d');
+                new Chart(browserCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: Object.keys(data.browserUsage),
+                        datasets: [{
+                            label: 'Browser Usage',
+                            data: Object.values(data.browserUsage),
+                            backgroundColor: ['#4285F4', '#FF7139', '#34A853', '#888']
+                        }]
+                    },
+                    options: {
+                        plugins: { title: { display: true, text: 'Browser Statistics' } }
+                    }
+                });
+            });
+    </script>
+</body>
+</html>

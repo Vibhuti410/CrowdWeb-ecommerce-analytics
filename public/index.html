@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartShop - E-commerce Analytics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🛍️ Welcome to SmartShop</h1>
+        <p>Fill out your info to simulate a visit or purchase:</p>
+
+        <form id="userForm">
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" min="10" max="100" required>
+
+            <label for="income">Income Range:</label>
+            <select id="income" name="income" required>
+                <option value="" disabled selected>Select</option>
+                <option value="Low (0-20k)">Low (0-20k)</option>
+                <option value="Medium (20k-50k)">Medium (20k-50k)</option>
+                <option value="High (50k+)">High (50k+)</option>
+            </select>
+
+            <label for="product">Interested Product Category:</label>
+            <select id="product" name="product" required>
+                <option value="" disabled selected>Select</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Beauty">Beauty</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="nav">
+            <a href="/analytics">📊 View Analytics</a>
+            <a href="/products">🧠 Product Insights</a>
+            <a href="/logs">🔍 View Logs</a>
+            <a href="#" onclick="clearLogs()">🚫 Clear Logs</a>
+            <a href="#" onclick="generateFakeTraffic()">🤖 Generate Fake Traffic</a>
+            <a href="/export-logs" download>⬇️ Export Logs to CSV</a>
+            <a href="/export-user-logs" download>📥 Export User Logs (CSV)</a> <!-- ✅ Added here -->
+        </div>
+    </div>
+
+    <script src="/js/scripts.js"></script>
+    <script>
+        function clearLogs() {
+            fetch('/clear-logs', { method: 'DELETE' })
+                .then(res => res.json())
+                .then(data => alert(data.message))
+                .catch(err => alert('Failed to clear logs'));
+        }
+
+        function generateFakeTraffic() {
+            fetch('/generate-fake-traffic', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => alert(data.message))
+                .catch(err => alert('Failed to generate fake traffic'));
+        }
+    </script>
+</body>
+</html>

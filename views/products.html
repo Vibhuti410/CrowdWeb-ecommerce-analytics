@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Insights</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>📦 Product Insights</h1>
+
+    <canvas id="productChart" height="120"></canvas>
+
+    <div class="nav">
+        <a href="/">🏠 Back to Home</a>
+    </div>
+
+    <script>
+        fetch('/get-product-stats')
+            .then(res => res.json())
+            .then(data => {
+                const ctx = document.getElementById('productChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.ageGroups,
+                        datasets: data.datasets
+                    },
+                    options: {
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Product Preferences by Age Group'
+                            }
+                        },
+                        responsive: true,
+                        scales: {
+                            x: { stacked: true },
+                            y: { stacked: true }
+                        }
+                    }
+                });
+            });
+    </script>
+</body>
+</html>
